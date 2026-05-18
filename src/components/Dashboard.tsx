@@ -1,16 +1,143 @@
-import Sidebar from "./Sidebar";
+
+import { useEffect, useState } from "react";
 import "./style.css";
+import type { Activity, DashboardData } from "./types/dashboard";
+import { RxPerson } from "react-icons/rx";
+import { CiHeart, CiStar } from "react-icons/ci";
+import { FaArrowTrendUp } from "react-icons/fa6";
+import NavbarM from "./NavbarM";
 
 function Dashboard() {
-  return (
-    <div>
-        <div className="main-content">
-           <div>
-            
-           </div>
-        </div>
-       
-    </div>
-  )
+    const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+    const [activity, setActivity] = useState<Activity[]>([]);
+    useEffect(() => {
+        const getDashboardData = async () => {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(
+                    `${import.meta.env.VITE_API_BASE_URL}/dashboard/stats`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+                console.log(response.status);
+                const data: DashboardData =
+                    await response.json();
+                console.log(data);
+                setDashboardData(data);
+            } catch (error) {
+                console.error(
+                    "Error fetching dashboard data:",
+                    error
+                );
+            }
+        };
+        const getActivity = async () => {
+            try {
+                const token = localStorage.getItem("token");
+                const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/dashboard/activity`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+                const data: Activity[] = await response.json();
+                console.log(response.status);
+                setActivity(data);
+            } catch (error) {
+                console.error(
+                    "Error fetching Activity data:",
+                    error
+                );
+            }
+
+        }
+        getDashboardData();
+        getActivity();
+    }, []);
+    return (
+        <>
+            <div style={{ flex: 1, padding: " 0px 10px" }}>
+                <NavbarM />
+                <div className="inner-div">
+                    <div className="hidden">
+                        <h1 className="gradient font">Dashboard</h1>
+                        <p>Welcome to your dashboard</p>
+                        {/* stats */}
+                        <div className="stats">
+                            <div className="stat"> <div className="circle" style={{ backgroundColor: "#7c3aed" }} ><span><RxPerson size={25} color="white" style={{ padding: "2px" }} /></span> </div> Total Singles   {dashboardData?.total_singles}</div>
+                            <div className="stat"> <div className="circle" style={{ backgroundColor: "#7c3aed" }}><span><CiHeart size={25} color="white" style={{ padding: "2px" }} /></span></div> Active Matches <br /><span>{dashboardData?.active_matches}</span></div>
+                            <div className="stat"> <div className="circle" style={{ backgroundColor: "#7c3aed" }} ><span><FaArrowTrendUp size={25} color="white" style={{ padding: "2px" }} /></span> </div>Success Rate <br /><span>{dashboardData?.success_rate}</span></div>
+                        </div>
+                        <div className="activity-shortcut-flex">
+
+                            <div className="head-Activity">
+                                Recent Activity
+
+                                {activity.map((item, index) => (
+                                    <div className="activity" key={index}>
+
+                                        <span
+                                            className="circle"
+                                            style={{
+                                                backgroundColor: "#e1b1f7",
+                                                width: "35px",
+                                                height: "35px",
+                                                borderRadius: "50%",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                            }}
+                                        >
+
+                                            {item.type === "PROFILE_UPDATED" && (
+                                                <RxPerson size={18} color="purple" style={{ padding: 2 }} />
+                                            )}
+
+                                            {item.type === "NEW_REGISTRATION" && (
+                                                <CiStar size={18} color="purple" />
+                                            )}
+
+                                            {item.type === "NEW_MATCH" && (
+                                                <CiHeart size={18} color="purple" />
+                                            )}
+
+                                        </span>
+
+                                        <div>
+                                             <p style={{ margin: 0 }}>
+                                                {item.type === "PROFILE_UPDATED" && "Profile Updated"}
+                                                {item.type === "NEW_REGISTRATION" && "New Registration"}
+                                                {item.type === "NEW_MATCH" && "New Match"}
+                                            </p>
+                                            <strong>{item.name}</strong>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="head-Activity">
+                                +Quick Actions
+                                <div className="pruple-dash-bar">
+                                    <button className="shortcut-btn">
+                                        Add Single
+                                        <p>Register a new person</p>
+                                    </button>
+
+                                    <button className="shortcut-btn">
+                                        chat
+                                        <p>Start a new conversation</p>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </>
+    )
 }
 export default Dashboard;
