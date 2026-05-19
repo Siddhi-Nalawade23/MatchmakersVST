@@ -25,6 +25,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: fixed;
 }
 
 .gradient {
@@ -81,11 +82,13 @@ body {
     border: 2px solid #e6eeff;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
-    height: 95%;
-    margin-top: 1%;
+    height: 87%;
+    margin: 1%  0% 0% 13%;
 
 }
-
+.inn-div{
+    margin: 1%  0% 0% 13%;
+}
 .stats {
     display: flex;
     justify-content: space-around;
@@ -197,7 +200,7 @@ body {
 }
 
 .head-Activity {
-    margin-top: 5%;
+    margin-top: 3%;
     font-size: 80%;
 
     /* font-weight: 600; */
@@ -222,13 +225,12 @@ body {
     /* background-color: #7b2ff7; */
     text-align: end;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    height: 6vh;
+    height: 9vh;
     width: 100%;
-
     /* padding: 1/%; */
     border-radius: 10px;
     padding-right: 1%;
-
+    /* position: ; */
 }
 
 .profileText {
@@ -242,36 +244,36 @@ body {
     margin-bottom: 0.5%;
 }
 
-.activity-shortcut-flex{
+.activity-shortcut-flex {
     display: flex;
     gap: 30px;
     margin-top: 25px;
     align-items: flex-start;
 }
 
-.head-Activity{
+.head-Activity {
     flex: 1;
     background: white;
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
-.activity{
+.activity {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 18px;
 }
 
-.pruple-dash-bar{
+.pruple-dash-bar {
     display: flex;
     flex-direction: column;
     gap: 15px;
     margin-top: 20px;
 }
 
-.shortcut-btn{
+.shortcut-btn {
     background: linear-gradient(to right, #7b2ff7, #d946ef);
     border: none;
     color: white;
@@ -283,8 +285,46 @@ body {
     font-size: 15px;
 }
 
-.shortcut-btn p{
+.shortcut-btn p {
     margin-top: 5px;
     font-size: 12px;
     opacity: 0.8;
+}
+
+menu li:hover {
+    background-color: #7b2ff7;
+    color: white;
+
+
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 5%;
+    column-gap: 2%;
+    margin-top: 3%;
+    padding: 1%;
+}
+
+.card.Body {
+    background: #f3ebff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.card-body {
+    background: #f3ebff;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.seachbar {
+    margin-top: 20px;
+    width: 30%;
+    border: 1px solid #d946ef;
+    border-radius: 12px;
+    padding: 10px;
+    onclick: '';
+    padding-left: 2%;
 }

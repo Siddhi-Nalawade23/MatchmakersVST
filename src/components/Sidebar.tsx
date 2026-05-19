@@ -1,17 +1,18 @@
 import "./style.css";
-
+import { useNavigate } from "react-router-dom";
 function Sidebar() {
+  const navigate = useNavigate();
   return (
    <div className="sidebar">
       <div>
         <h2 className="logo">💜 Shadchan.ai</h2>
         <div className="purplebar" style={{marginBottom:"10px" ,height:"0.1vh"}}></div>
         <ul className="menu">
-          <li className="active">Dashboard</li>
-          <li>Singles</li>
-          <li>Matches</li>
-          <li>Chat</li>
-          <li>Settings</li>
+          <li onClick={()=>{navigate("/dashboard")}} className="active">Dashboard</li>
+          <li onClick={()=>{navigate("/singles")}}>Singles</li>
+          <li onClick={()=>{navigate("/matches")}}>Matches</li>
+          <li onClick={()=>{navigate("/chat")}}>Chat</li>
+          <li onClick={()=>{navigate("/settings")}}>Settings</li>
         </ul>
       </div>
 
