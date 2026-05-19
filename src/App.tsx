@@ -4,6 +4,7 @@ import Dashboard from './components/Dashboard'
 import Sidebar from './components/Sidebar'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Login from './components/Login'
+import Singles from './components/Singles'
 
 
 function App() {
@@ -18,7 +19,14 @@ function App() {
               <div className="app-layout">
                 <Sidebar />
                 <Dashboard />
-               
+              </div>
+            }
+          />
+          <Route path="/singles"
+          element={
+              <div className="app-layout">
+                <Sidebar />
+                <Singles />
               </div>
             }
           />

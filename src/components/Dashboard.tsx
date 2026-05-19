@@ -64,7 +64,11 @@ function Dashboard() {
                 <NavbarM />
                 <div className="inner-div">
                     <div className="hidden">
-                        <h1 className="gradient font">Dashboard</h1>
+                        <h1 className="gradient font" style={{
+                            background: 'linear-gradient(to right, #7b2ff7, #d946ef)', WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent', fontSize: '36px', fontFamily: 'sans-serif', fontWeight: '800'
+                        }}>
+                            Dashboard</h1>
                         <p>Welcome to your dashboard</p>
                         {/* stats */}
                         <div className="stats">
@@ -75,8 +79,7 @@ function Dashboard() {
                         <div className="activity-shortcut-flex">
 
                             <div className="head-Activity">
-                                Recent Activity
-
+                                <p style={{fontSize:'20px'}}>Recent Activity</p>
                                 {activity.map((item, index) => (
                                     <div className="activity" key={index}>
 
@@ -108,7 +111,7 @@ function Dashboard() {
                                         </span>
 
                                         <div>
-                                             <p style={{ margin: 0 }}>
+                                            <p style={{ margin: 0 }}>
                                                 {item.type === "PROFILE_UPDATED" && "Profile Updated"}
                                                 {item.type === "NEW_REGISTRATION" && "New Registration"}
                                                 {item.type === "NEW_MATCH" && "New Match"}
@@ -119,7 +122,7 @@ function Dashboard() {
                                 ))}
                             </div>
                             <div className="head-Activity">
-                                +Quick Actions
+                               <p style={{fontSize:'20px'}}>+ Quick Actions</p>
                                 <div className="pruple-dash-bar">
                                     <button className="shortcut-btn">
                                         Add Single
