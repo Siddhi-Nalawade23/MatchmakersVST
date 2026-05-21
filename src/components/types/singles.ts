@@ -29,3 +29,16 @@ export interface singles{
     userId: number;
 }
 
+export interface AddSingleData {
+    firstName: string;
+    lastName: string;
+    phone: string;
+    gender: string;
+    age: string;
+    nickname: string;
+    formData: {
+        Age: string;
+        Gender: string;
+    };
+}
+
