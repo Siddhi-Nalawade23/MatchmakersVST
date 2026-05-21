@@ -8,20 +8,15 @@ type User = {
 
 function NavbarM() {
     const [user, setuser] = useState<User | null>(null);
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (token) {
-            const payload = JSON.parse(atob(token.split(".")[1]));
-            console.log(payload.id);
-            console.log(payload.name);
-            console.log(payload.email);
+   useEffect(() => {
+    const storedUser = localStorage.getItem("user");
 
-            setuser(payload);
-        }
-
-    }, []);
+    if (storedUser) {
+        setuser(JSON.parse(storedUser));
+    }
+}, []);
     return (
-        <nav className="navbar">
+        <nav className="navbar" style={{position:'fixed', width:'87%',marginLeft:'13%',background:'white'}}>
             <div className="hiddenNAV">
                 <div className="nameNav">
                     <div className="purplebar"></div>

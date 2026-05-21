@@ -6,13 +6,16 @@ import { RxPerson } from "react-icons/rx";
 import { CiHeart, CiStar } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
 import NavbarM from "./NavbarM";
+import Loader from "./loader";
 
 function Dashboard() {
     const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
     const [activity, setActivity] = useState<Activity[]>([]);
+    const [loading, setLoading] = useState(true);
     useEffect(() => {
         const getDashboardData = async () => {
             try {
+                  setLoading(true);
                 const token = localStorage.getItem("token");
                 const response = await fetch(
                     `${import.meta.env.VITE_API_BASE_URL}/dashboard/stats`,
@@ -32,6 +35,8 @@ function Dashboard() {
                     "Error fetching dashboard data:",
                     error
                 );
+            }finally{
+                 setLoading(false);
             }
         };
         const getActivity = async () => {
@@ -58,6 +63,9 @@ function Dashboard() {
         getDashboardData();
         getActivity();
     }, []);
+    if (loading) {
+    return <Loader />;
+}
     return (
         <>
             <div style={{ flex: 1, padding: " 0px 10px" }}>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./style.css";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
+import { toast } from "react-toastify";
 
 function Login() {
   const navigate = useNavigate();
@@ -29,7 +30,8 @@ function Login() {
       const data = await response.json();
       console.log(data);
       setShowOtpField(true);
-      alert("OTP Sent Successfully");
+      // alert("OTP Sent Successfully");
+      toast.success("OTP Sent Successfully");
     } catch (error) {
       console.error(error);
     }
