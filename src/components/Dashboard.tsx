@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./style.css";
 import type { Activity, DashboardData } from "./types/dashboard";
@@ -7,15 +6,17 @@ import { CiHeart, CiStar } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
 import NavbarM from "./NavbarM";
 import Loader from "./loader";
+import { Navigate, useNavigate } from "react-router-dom";
 
 function Dashboard() {
     const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
     const [activity, setActivity] = useState<Activity[]>([]);
+    const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
     useEffect(() => {
         const getDashboardData = async () => {
             try {
-                  setLoading(true);
+                setLoading(true);
                 const token = localStorage.getItem("token");
                 const response = await fetch(
                     `${import.meta.env.VITE_API_BASE_URL}/dashboard/stats`,
@@ -35,8 +36,8 @@ function Dashboard() {
                     "Error fetching dashboard data:",
                     error
                 );
-            }finally{
-                 setLoading(false);
+            } finally {
+                setLoading(false);
             }
         };
         const getActivity = async () => {
@@ -58,14 +59,13 @@ function Dashboard() {
                     error
                 );
             }
-
         }
         getDashboardData();
         getActivity();
     }, []);
     if (loading) {
-    return <Loader />;
-}
+        return <Loader />;
+    }
     return (
         <>
             <div style={{ flex: 1, padding: " 0px 10px" }}>
@@ -85,12 +85,10 @@ function Dashboard() {
                             <div className="stat"> <div className="circle" style={{ backgroundColor: "#7c3aed" }} ><span><FaArrowTrendUp size={25} color="white" style={{ padding: "2px" }} /></span> </div>Success Rate <br /><span>{dashboardData?.success_rate}</span></div>
                         </div>
                         <div className="activity-shortcut-flex">
-
                             <div className="head-Activity">
-                                <p style={{fontSize:'20px'}}>Recent Activity</p>
+                                <p style={{ fontSize: '20px' }}>Recent Activity</p>
                                 {activity.map((item, index) => (
                                     <div className="activity" key={index}>
-
                                         <span
                                             className="circle"
                                             style={{
@@ -103,7 +101,6 @@ function Dashboard() {
                                                 justifyContent: "center",
                                             }}
                                         >
-
                                             {item.type === "PROFILE_UPDATED" && (
                                                 <RxPerson size={18} color="purple" style={{ padding: 2 }} />
                                             )}
@@ -117,7 +114,6 @@ function Dashboard() {
                                             )}
 
                                         </span>
-
                                         <div>
                                             <p style={{ margin: 0 }}>
                                                 {item.type === "PROFILE_UPDATED" && "Profile Updated"}
@@ -130,14 +126,14 @@ function Dashboard() {
                                 ))}
                             </div>
                             <div className="head-Activity">
-                               <p style={{fontSize:'20px'}}>+ Quick Actions</p>
+                                <p style={{ fontSize: '20px' }}>+ Quick Actions</p>
                                 <div className="pruple-dash-bar">
-                                    <button className="shortcut-btn">
+                                    <button className="shortcut-btn" onClick={() => navigate('/singles')}>
                                         Add Single
                                         <p>Register a new person</p>
                                     </button>
 
-                                    <button className="shortcut-btn">
+                                    <button className="shortcut-btn" onClick={() => navigate('/chat')}>
                                         chat
                                         <p>Start a new conversation</p>
                                     </button>
@@ -147,7 +143,6 @@ function Dashboard() {
                     </div>
                 </div>
             </div>
-
         </>
     )
 }
