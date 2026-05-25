@@ -143,6 +143,7 @@ body {
     font-size: 15px;
     position: absolute;
     right: 5%;
+
 }
 
 .hidden {
@@ -366,12 +367,14 @@ menu li:hover {
 
 .addcard {
     /* padding: 20px; */
-    padding: 5%;
+    padding: 6%;
     border-radius: 12px;
     margin: 0% 0% 0% 13%;
 }
-.adddcard{
-     margin:  0% 0% 0% 15%;
+
+.adddcard {
+    margin: 0% 0% 0% 15%;
+    padding: 6%;
 }
 
 .addsingleT {
@@ -507,13 +510,14 @@ menu li:hover {
     border-radius: 20px;
     margin: 2%;
     padding: 1%;
-    
+
 
 }
-.loader-wrapper{
+
+.loader-wrapper {
     position: fixed;
     inset: 0;
-    background: rgba(255,255,255,0.75);
+    background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(8px);
     display: flex;
     justify-content: center;
@@ -521,7 +525,7 @@ menu li:hover {
     z-index: 9999;
 }
 
-.loader-card{
+.loader-card {
     width: 240px;
     padding: 30px 20px;
     border-radius: 24px;
@@ -534,7 +538,7 @@ menu li:hover {
     border: 1px solid rgba(139, 92, 246, 0.15);
 }
 
-.loader-ring{
+.loader-ring {
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -543,7 +547,7 @@ menu li:hover {
     animation: spin 0.9s linear infinite;
 }
 
-.loader-title{
+.loader-title {
     font-size: 22px;
     font-weight: 700;
     background: linear-gradient(to right, #7c3aed, #d946ef);
@@ -552,14 +556,25 @@ menu li:hover {
     margin: 0;
 }
 
-.loader-text{
+.loader-text {
     font-size: 14px;
     color: #7e22ce;
     margin: 0;
 }
 
-@keyframes spin{
-    100%{
+.input-fieldd {
+    margin: 5%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+
+}
+
+@keyframes spin {
+    100% {
         transform: rotate(360deg);
     }
 }

@@ -13,7 +13,7 @@ function Loader() {
                 </h2> */}
 
                 <p className="loader-text">
-                    Finding perfect matches...
+                   Loading please wait...
                 </p>
 
             </div>

@@ -38,7 +38,6 @@ function Singles() {
         };
         getSingles();
     }, []);
-
     if (loading) {
         return <Loader />;
     }
@@ -104,12 +103,9 @@ function Singles() {
                                 </Card.Body>
                             </Card>
                         ))}
-
                     </div>
                 </div>
-
             </div>
-
         </div>
     );
 }

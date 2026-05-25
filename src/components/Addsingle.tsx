@@ -54,7 +54,7 @@ function Addsingle() {
     };
     return (
         <>
-        <NavbarM />
+            <NavbarM />
             <div className="addcard">
                 <div className="border">
                     <div className="addsingleT">
@@ -151,8 +151,9 @@ function Addsingle() {
                                 height: '40px',
                                 textAlign: 'center',
                                 marginRight: '1%',
-                            }} onClick={() => { navtigate('/singles')
-                            } }>
+                            }} onClick={() => {
+                                navtigate('/singles')
+                            }}>
                                 Cancel
                             </button>
                             <button style={{

@@ -4,6 +4,13 @@ import { useLocation, useNavigate } from "react-router-dom";
 function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+const  removetoken=()=>{
+   navigate('/');
+   localStorage.removeItem('token');
+   localStorage.removeItem('user');
+      localStorage.removeItem('refresh_token');
+
+}
   return (
     <div className="sidebar">
       <div>
@@ -42,7 +49,7 @@ function Sidebar() {
         </ul>
       </div>
 
-      <button className="logout-btn">
+      <button className="logout-btn" onClick={removetoken}>
         Sign Out
       </button>
     </div>

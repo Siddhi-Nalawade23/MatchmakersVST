@@ -11,6 +11,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { DiVim } from 'react-icons/di'
 import Settings from './components/Settings'
 import Chat from './components/Chat'
+import SignUp from './components/SignUp'
 
 
 
@@ -60,6 +61,12 @@ function App() {
             <Sidebar/>
             <Chat/>
             </>
+          }
+          />
+          <Route
+          path='/signup'
+          element={
+            <SignUp/>
           }
           />
         </Routes>
