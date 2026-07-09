@@ -1,44 +1,21 @@
-export const sendOtp = async (
- phoneNumber: string
-) => {
-    const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/Auth/send-otp`,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                phoneNumber,
-            }),
-        }
-    );
-    if (!response.ok) {
-        throw new Error("Failed to send OTP");
-    }
-    return response.json();
-};
+// src/services/authService.ts (or wherever your api file is)
 
-export const login = async (
-    phoneNumber: string,
-    otp: string
-) => {
-
-    const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/Auth/login`,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                phoneNumber,
-                otp,
-            }),
-        }
-    );
-    if (!response.ok) {
-        throw new Error("Login failed");
+export const login = async (email: string, password: string) => {
+  const response = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/login`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
     }
-    return response.json();
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Login failed");
+  }
+
+  return response.json();
 };
