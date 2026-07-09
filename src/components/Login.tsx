@@ -6,72 +6,39 @@ import { toast } from "react-toastify";
 
 function Login() {
   const navigate = useNavigate();
-  const [phoneNumber, setPhoneNumber] =
-    useState("");
-  const [otp, setOtp] = useState("");
-  const [showOtpField, setShowOtpField] = useState(false);
-  const sendOtp = async () => {
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/Auth/send-otp`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            phone: phoneNumber,
-          }),
-        }
-      );
-      if (!response.ok) {
-        throw new Error("Failed to send OTP");
-      }
-      const data = await response.json();
-      console.log(data);
-      setShowOtpField(true);
-      // alert("OTP Sent Successfully");
-      toast.success("OTP Sent Successfully");
-    } catch (error) {
-      console.error(error);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    if (!email || !password) {
+      toast.error("Email and password are required");
+      return;
     }
-  };
-  const login = async () => {
+
+    setLoading(true);
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/Auth/login`,
+        `${import.meta.env.VITE_API_BASE_URL}/login`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            phoneNumber,
-            otp,
-          }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
         }
       );
-      if (!response.ok) {
-        throw new Error("Login Failed");
-      }
+
       const data = await response.json();
 
-      console.log(data);
+      if (!response.ok) {
+        toast.error(data.error || "Login failed");
+        return;
+      }
 
-      localStorage.setItem(
-        "token",
-        data.access_token
-      );
+      // Save token
+      localStorage.setItem("token", data.token);
 
-      localStorage.setItem(
-        "refresh_token",
-        data.refresh_token
-      );
-
-      const decodedToken: any = jwtDecode(
-        data.access_token
-      );
-      console.log(decodedToken);
+      // Decode token and save user info
+      const decodedToken: any = jwtDecode(data.token);
       localStorage.setItem(
         "user",
         JSON.stringify({
@@ -82,68 +49,83 @@ function Login() {
           role: decodedToken.role,
         })
       );
+
+      toast.success("Login successful!");
       navigate("/dashboard");
+
     } catch (error) {
       console.error(error);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
+
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1 className="login-title">
-          Welcome Back
-        </h1>
-        <p className="login-subtitle">
-          Login to continue
-        </p>
+        <h1 className="login-title">Welcome Back</h1>
+        <p className="login-subtitle">Login to continue</p>
+
         <div className="login-form">
           <input
             className="input-field"
-            type="text"
-            placeholder="Enter Phone Number"
-            value={phoneNumber}
-            onChange={(e) =>
-              setPhoneNumber(e.target.value)
-            }
+            type="email"
+            placeholder="Enter Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
-          {!showOtpField ? (
-            <button
-              className="login-btn"
-              onClick={sendOtp}
-            >
-              Send OTP
-            </button>
 
-          ) : (
-            <>
-              <input
-                className="input-field"
-                type="text"
-                placeholder="Enter OTP"
-                value={otp}
-                onChange={(e) =>
-                  setOtp(e.target.value)
-                }
-              />
-              <button
-                className="login-btn"
-                onClick={login}
-              >
-                Login
-              </button>
-            </>
-          )}
+          <input
+            className="input-field"
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+          />
+
+          <button
+            className="login-btn"
+            onClick={handleLogin}
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+          {/* Add this below the Login button */}
+          <div style={{ textAlign: 'center', margin: '15px 0', color: '#aaa' }}>
+            — or —
+          </div>
+
+          <button
+            onClick={() => {
+              window.location.href = `${import.meta.env.VITE_API_BASE_URL}/users/auth/google_oauth2`;
+            }}
+          >
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google"
+              style={{ width: '20px', height: '20px' }}
+            />
+            Continue with Google
+          </button>
         </div>
-        <p style={{ marginTop: '5%', textAlign: 'center' }}>Don't have an account? <button
-          onClick={() => navigate('/signup')}
-          style={{
-            color: '#7b2ff7',
-            border: 'none',
-            fontSize: '19px',
-            background: 'white',
-            cursor: 'pointer'
 
-          }}>Create one here </button></p>
+        <p style={{ marginTop: "5%", textAlign: "center" }}>
+          Don't have an account?{" "}
+          <button
+            onClick={() => navigate("/signup")}
+            style={{
+              color: "#7b2ff7",
+              border: "none",
+              fontSize: "19px",
+              background: "white",
+              cursor: "pointer",
+            }}
+          >
+            Create one here
+          </button>
+        </p>
       </div>
     </div>
   );

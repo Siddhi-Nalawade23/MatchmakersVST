@@ -1,93 +1,142 @@
-
 import { useState } from "react";
-import type { UserData } from "./types/userData";
 import { toast } from "react-toastify";
-import { Navigate } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 function SignUp() {
     const navigate = useNavigate();
-    const [formData, setFormData] = useState<UserData>({
+    const [loading, setLoading] = useState(false);
+    const [formData, setFormData] = useState({
         name: '',
         phone: '',
         email: '',
+        password: '',
     });
+
     const register = async () => {
+        // Basic validation
+        if (!formData.name || !formData.email || !formData.password) {
+            toast.error("Name, email and password are required");
+            return;
+        }
+
+        setLoading(true);
         try {
             const response = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL}/Auth/register`,
+                `${import.meta.env.VITE_API_BASE_URL}/create_user`,
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        name: formData.name,
-                        Phone: formData.phone,
-                        Email: formData.email
+                        name:     formData.name,
+                        email:    formData.email,
+                        password: formData.password,
+                        phone:    formData.phone,
                     }),
                 }
             );
-            if (!response.ok) {
-                throw new Error("Registration Failed");
-            } else {
-                toast.success('User Register sucessfully')
-                navigate('/')
-            }
 
             const data = await response.json();
-            console.log(data);
+
+            if (!response.ok) {
+                const errorMsg = data.errors?.join(", ") || data.error || "Registration failed";
+                toast.error(errorMsg);
+                return;
+            }
+
+            toast.success("Account created successfully!");
+            navigate("/");
 
         } catch (error) {
             console.error(error);
+            toast.error("Something went wrong. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
+
     return (
-        <>
-            <div className="login-container">
-                <div className="login-card">
-                    <div className="login-title">
-                        Create Account
-                    </div>
-                    <p className="login-subtitle">
-                        Join the matchmaker platform today
-                    </p>
-                    <label htmlFor="Full name">Full name </label>
-                    <input
-                        className="input-fieldd"
-                        type="text"
-                        onChange={(e) => setFormData({
-                            ...formData, name: e.target.value
-                        })}
-                        placeholder="Full name"
-                    />
-                    <br />
-                    <label htmlFor="Phone Numer">Phone Numer</label>
-                    <input
-                        className="input-fieldd"
-                        type="phone"
-                        onChange={(e) => setFormData({
-                            ...formData, phone: e.target.value
-                        })}
-                        placeholder="Phone Numer"
-                    />
-                    <br />
-                    <label htmlFor="Email address">Email address</label>
-                    <input
-                        className="input-fieldd"
-                        type="Email"
-                        onChange={(e) => setFormData({
-                            ...formData, email: e.target.value
-                        })}
-                        placeholder="Email address"
-                    />
+        <div className="login-container">
+            <div className="login-card">
+                <div className="login-title">Create Account</div>
+                <p className="login-subtitle">
+                    Join the matchmaker platform today
+                </p>
+
+                <label htmlFor="name">Full Name*</label>
+                <input
+                    className="input-fieldd"
+                    id="name"
+                    type="text"
+                    placeholder="Full name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                />
+                <br />
+
+                <label htmlFor="phone">Phone Number</label>
+                <input
+                    className="input-fieldd"
+                    id="phone"
+                    type="tel"
+                    placeholder="+91XXXXXXXXXX"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                />
+                <br />
+
+                <label htmlFor="email">Email Address*</label>
+                <input
+                    className="input-fieldd"
+                    id="email"
+                    type="email"
+                    placeholder="Email address"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                />
+                <br />
+
+                <label htmlFor="password">Password*</label>
+                <input
+                    className="input-fieldd"
+                    id="password"
+                    type="password"
+                    placeholder="Create a password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    onKeyDown={(e) => e.key === "Enter" && register()}
+                />
+                <br />
+
+                <button
+                    className="login-btn"
+                    onClick={register}
+                    disabled={loading}
+                    style={{ width: '100%', opacity: loading ? 0.7 : 1 }}
+                >
+                    {loading ? "Creating account..." : "Create Account"}
+                </button>
+
+                <p style={{ marginTop: '5%', textAlign: 'center' }}>
+                    Already have an account?{" "}
                     <button
-                        className="login-btn" onClick={register} style={{ width: '100%' }}>
-                        create account
+                        onClick={() => navigate('/')}
+                        style={{
+                            color: '#7b2ff7',
+                            border: 'none',
+                            fontSize: '16px',
+                            background: 'white',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        Login here
                     </button>
-                </div>
+                </p>
+                
             </div>
-        </>
-    )
+        </div>
+    );
 }
+
 export default SignUp;

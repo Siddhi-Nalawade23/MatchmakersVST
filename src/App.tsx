@@ -12,6 +12,8 @@ import { DiVim } from 'react-icons/di'
 import Settings from './components/Settings'
 import Chat from './components/Chat'
 import SignUp from './components/SignUp'
+import ProfileView from './components/ProfileView'
+import AuthCallback from './components/AuthCallback'
 
 
 
@@ -54,22 +56,35 @@ function App() {
                 <Settings />
               </>}
           />
-          <Route 
-          path='/chat'
-          element={
-            <>
-            <Sidebar/>
-            <Chat/>
-            </>
-          }
+          <Route
+            path='/chat'
+            element={
+              <>
+                <Sidebar />
+                <Chat />
+              </>
+            }
           />
           <Route
-          path='/signup'
-          element={
-            <SignUp/>
-          }
+            path='/signup'
+            element={
+              <SignUp />
+            }
           />
+          <Route
+            path='/singles/profileview/:id'
+            element={
+              <>
+                <Sidebar />
+                <ProfileView />
+              </>
+
+            }
+          />
+          <Route path="/auth/callback"
+          element={<AuthCallback />} />
         </Routes>
+        
         <ToastContainer />
       </BrowserRouter>
     </>

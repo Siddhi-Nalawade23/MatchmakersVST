@@ -15,23 +15,25 @@ function Settings() {
     const navtigate = useNavigate();
     const SaveChange = async () => {
         const token = localStorage.getItem("token");
-        const response = await fetch(
-            `${import.meta.env.VITE_API_BASE_URL}/Auth/update-profile`,
-            {
-                method: 'Put',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    Name: formData.Username,
-                    Email: formData.UserEmail,
-                })
-            }
-        );
+       const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+
+const response = await fetch(
+  `${import.meta.env.VITE_API_BASE_URL}/users/${storedUser.id}`,
+  {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      name: formData.Username,
+      email: formData.UserEmail,
+    }),
+  }
+);
         if (!response.ok) {
             throw new Error('Failed to add single');
-        }
+        } 
         else {
             if (response.ok) {
                 const storedUser = localStorage.getItem("user");
